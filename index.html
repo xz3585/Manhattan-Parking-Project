@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parking and Urban Activity in Manhattan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #243447;
+      line-height: 1.7;
+    }
+    header {
+      background: #173d65;
+      color: white;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    header h1 { line-height: 1.2; }
+    nav {
+      background: white;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid #dce3eb;
+    }
+    nav a {
+      display: inline-block;
+      margin: 5px 12px;
+      color: #173d65;
+      font-weight: bold;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px;
+    }
+    section {
+      background: white;
+      margin-bottom: 24px;
+      padding: 28px;
+      border-radius: 10px;
+    }
+    h2 { color: #173d65; }
+    iframe {
+      width: 100%;
+      height: 700px;
+      border: 1px solid #dce3eb;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    .caption {
+      font-size: 0.95rem;
+      color: #526174;
+    }
+    @media (max-width: 600px) {
+      main { padding: 12px; }
+      section { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Parking and Urban Activity in Manhattan</h1>
+    <p>Exploring residential characteristics, employment, and parking infrastructure</p>
+    <p>Xin Yan Zhao | Fall 2026 Introduction to Urban Data and Informatics</p>
+  </header>
+
+  <nav aria-label="Page sections">
+    <a href="#context">Context</a>
+    <a href="#questions">Research Questions</a>
+    <a href="#hypotheses">Hypotheses</a>
+    <a href="#methods">Methods</a>
+    <a href="#results">Results</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#sources">Sources</a>
+  </nav>
+
+  <main>
+    <section id="context">
+      <h2>Context</h2>
+      <p>Parking occupies valuable urban space that could also support housing, public space, pedestrian infrastructure, and public transportation. 
+      Understanding how parking infrastructure relates to residential and employment patterns can help planners assess how this space is distributed and whose transportation needs it may serve. 
+      However, the presence of parking facilities alone does not establish how much parking is needed or used.
+      This project examines these relationships in Manhattan by comparing parking infrastructure with household vehicle access, commuting patterns, population density, and employment density. 
+      Manhattan provides a useful case because residential neighborhoods and major employment centers exist within a dense urban environment served by extensive public transportation. 
+      Comparing census tracts allows the project to explore whether parking is more closely associated with residential characteristics or concentrations of employment, informing broader discussions about land use and transportation priorities.</p>
+    </section>
+    <section id="questions">
+      <h2>Research Questions</h2>
+      <p>How does the distribution of parking infrastructure in Manhattan correspond with residential and employment patterns?</p>
+    </section>
+    <section id="hypotheses">
+      <h2>Hypotheses</h2>
+      <ul>
+        <li>Hypothesis 1: Parking infrastructure is expected to be more concentrated in employment dominated areas. 
+        Predominantly residential areas are expected to have higher rates of household 
+        vehicle access and car commuting but lower concentrations of metered and off-street parking infrastructure. </li>
+      </ul>
+    </section>
+    <section id="methods">
+      <h2>Data and Methods</h2>
+      <p>This project combines ACS 2024 5 Year demographic and commuting estimates, 2024 Workplace Area Characteristics employment data, 2020 census tract boundaries, OpenStreetMap parking features, and NYC metered block-face and parking license files. 
+      Demographic and employment data were linked to Manhattan census tracts using GEOIDs, with block-level jobs aggregated to tracts. 
+      Spatial joins assigned OpenStreetMap garages and surface lots to their containing tracts, while metered block-face lines were intersected with tract boundaries to calculate their length within each tract. 
+      Population, employment, and off-street parking densities were measured as residents, jobs, and facilities per square mile. 
+      Metered parking density was measured as metered block-face miles per square mile.</p>
+    </section>
+    <section id="results">
+      <h2>Results and Visuals</h2>
+      <h3>Explore Manhattan's Parking Patterns</h3>
+      <p>Switch map layers and click census tracts to explore their characteristics.</p>
+      <iframe src="manhattan_map.html" title="Interactive map of Manhattan parking" allowfullscreen></iframe>
+      <h3>Finding 1: [Write the main takeaway]</h3>
+      <p>The mapped patterns partially support the hypothesis that parking infrastructure is more concentrated in employment-dominated areas, while residential areas have higher household vehicle access and car commuting but less parking infrastructure. 
+      Midtown and parts of Lower Manhattan show substantial overlap between high employment density and high metered parking density, suggesting that metered parking aligns with workplace and commercial concentrations. 
+      Many tracts in these areas also have high off-street parking facility densities, although the pattern is less continuous, with some employment-dominated tracts containing few or no recorded facilities. 
+      In contrast, many residential-concentrated tracts in northern Manhattan show relatively high household vehicle access and car-commuting shares alongside lower off-street parking densities, supporting the residential component of the hypothesis. 
+      However, several northern tracts also have high metered parking densities, while residential and mixed areas surrounding Central Park contain notable parking concentrations. 
+      These exceptions indicate that residential activity, employment, and parking infrastructure overlap rather than forming a clear geographic divide. 
+      Household vehicle access also does not consistently coincide with high car commuting, suggesting that vehicle availability and commuting behavior represent different transportation characteristics. 
+      Overall, the maps provide stronger visual support for the association between employment concentrations and metered parking than for a consistent absence of parking in residential areas. 
+      </p>
+    </section>
+    <section id="limitations">
+      <h2>Limitations</h2>
+      <ul>
+        <li>Parking facility counts do not directly measure parking capacity, occupancy, or demand.</li>
+        <li>Parking duration and costs are not included in the study.</li>
+        <li>OpenStreetMap coverage and facility classifications may be incomplete.</li>
+        <li>Differences in dataset years may affect comparisons.</li>
+        <li>Tract-level associations do not establish causation or describe every individual.</li>
+      </ul>
+    </section>
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>U.S. Census Bureau. American Community Survey: 2024 5 Year Estimates </li>
+        <li>U.S. Census Bureau. 2024 LEHD Origin-Destination Employment Statistics: Workplace Area Characteristics (WAC)</li>
+        <li>NYC Department of City Planning. 2020 Census Tracts.</li>
+        <li>NYC Department of Transportation. Parking Meters—ParkNYC Block Faces </li>
+        <li>NYC Department of Consumer and Worker Protection. Issued Licenses</li>
+        <li>OpenStreetMap contributors. Manhattan parking features</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
